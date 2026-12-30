@@ -66,12 +66,12 @@ Typically, only replace_zoning() and enable_zonecfg() are called externally.
 +-----------+---------------+---------------------------------------------------------------------------------------+
 | 4.0.7     | 20 Feb 2026   | Updated copyright notice.                                                             |
 +-----------+---------------+---------------------------------------------------------------------------------------+
-| 4.0.8     | xx xxx 2026   | Replaced deprecated zone-type with zone-type-string                                   |
+| 4.0.8     | 29 Dec 2026   | Replaced deprecated zone-type with zone-type-string                                   |
 +-----------+---------------+---------------------------------------------------------------------------------------+
 """
 __author__ = 'Jack Consoli'
 __copyright__ = 'Copyright 2024, 2025, 2026 Jack Consoli'
-__date__ = 'xx xxx 2026'
+__date__ = '29 Dec 2026'
 __license__ = 'Apache License, Version 2.0'
 __email__ = 'jack_consoli@yahoo.com'
 __maintainer__ = 'Jack Consoli'
