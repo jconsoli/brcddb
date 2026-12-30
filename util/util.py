@@ -74,15 +74,17 @@ details.
 +-----------+---------------+---------------------------------------------------------------------------------------+
 | 4.0.7     | 20 Feb 2026   | Updated copyright notice.                                                             |
 +-----------+---------------+---------------------------------------------------------------------------------------+
+| 4.0.8     | 29 Dec 2026   | Improved efficiency                                                                   |
++-----------+---------------+---------------------------------------------------------------------------------------+
 """
 __author__ = 'Jack Consoli'
 __copyright__ = 'Copyright 2024, 2025, 2026 Jack Consoli'
-__date__ = '20 Feb 2026'
+__date__ = '29 Dec 2026'
 __license__ = 'Apache License, Version 2.0'
 __email__ = 'jack_consoli@yahoo.com'
 __maintainer__ = 'Jack Consoli'
 __status__ = 'Released'
-__version__ = '4.0.7'
+__version__ = '4.0.8'
 
 import re
 import datetime
@@ -498,11 +500,8 @@ def add_to_obj(obj, k, v):
             obj.update({k: v})
             return
         key = key_list.pop(0)
-        d = obj.get(key)
-        if d is None:
-            d = dict()
-            obj.update({key: d})
-        add_to_obj(d, '/'.join(key_list), v)
+        obj[key] = obj.get(key, dict())
+        add_to_obj(obj[key], '/'.join(key_list), v)
     elif class_util.get_simple_class_type(obj) is None:
         brcdapi_log.exception('Invalid object type: ' + str(type(obj)) + '. k = ' + k + ', v type: ' + str(type(v)),
                               echo=True)

@@ -82,15 +82,17 @@ Will return:
 +-----------+---------------+---------------------------------------------------------------------------------------+
 | 4.0.6     | 10 Mar 2026   | Fixed potential defect when comparing two brcddb objects when a control table is used |
 +-----------+---------------+---------------------------------------------------------------------------------------+
+| 4.0.7     | 29 Dec 2026   | Improved efficiency                                                                   |
++-----------+---------------+---------------------------------------------------------------------------------------+
 """
 __author__ = 'Jack Consoli'
 __copyright__ = 'Copyright 2023, 2024, 2025, 2026 Jack Consoli'
-__date__ = '10 Mar 2026'
+__date__ = '29 Dec 2026'
 __license__ = 'Apache License, Version 2.0'
 __email__ = 'jack_consoli@yahoo.com'
 __maintainer__ = 'Jack Consoli'
 __status__ = 'Released'
-__version__ = '4.0.6'
+__version__ = '4.0.7'
 
 import copy
 import re
@@ -140,8 +142,8 @@ def _check_control(in_ref, control_tbl):
             if re.search(k, ref):
                 cd = control_tbl.get(k)
                 skip_flag = cd.get('skip', False)
-                lt = 0 if cd.get('lt') is None else cd.get('lt')
-                gt = 0 if cd.get('gt') is None else cd.get('gt')
+                lt = cd.get('lt', 0)
+                gt = cd.get('gt', 0)
                 break
 
     return skip_flag, lt, gt

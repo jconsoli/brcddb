@@ -91,15 +91,17 @@ is functional.
 +-----------+---------------+---------------------------------------------------------------------------------------+
 | 4.0.9     | 29 Oct 2026   | Removed debug code.                                                                   |
 +-----------+---------------+---------------------------------------------------------------------------------------+
+| 4.1.0     | 29 Dec 2026   | Improved efficiency.                                                                  |
++-----------+---------------+---------------------------------------------------------------------------------------+
 """
 __author__ = 'Jack Consoli'
 __copyright__ = 'Copyright 2023, 2024, 2025, 2026 Jack Consoli'
-__date__ = '29 Oct 2026'
+__date__ = '29 Dec 2026'
 __license__ = 'Apache License, Version 2.0'
 __email__ = 'jack_consoli@yahoo.com'
 __maintainer__ = 'Jack Consoli'
 __status__ = 'Released'
-__version__ = '4.0.9'
+__version__ = '4.1.0'
 
 import collections
 import brcdapi.log as brcdapi_log
@@ -433,11 +435,8 @@ def css_chpid_to_tag(chpid):
         css_list = [int(c) for c in t_buf.split(',')]
         temp_l = working_buf[0: working_buf.find(')')].split(',') if ')' in working_buf else working_buf.split(',')
         for c in [c.upper() for c in temp_l if len(c) > 1]:
-            cl = d.get(c)
-            if cl is None:
-                cl = list()
-                d.update({c: cl})
-            cl.extend(css_list)
+            d[c] = d.get(c, list())
+            d[c].extend(css_list)
 
     return [css_to_tag(v) + str(k).upper() for k, v in d.items()], r_buf
 
