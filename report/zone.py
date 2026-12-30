@@ -65,15 +65,17 @@ Creates zone database pages to be added to an Excel Workbook
 +-----------+---------------+---------------------------------------------------------------------------------------+
 | 4.1.2     | 29 Oct 2026   | Fixed issue in zone_clean_page() when the data capture is incomplete.                 |
 +-----------+---------------+---------------------------------------------------------------------------------------+
+| 4.1.3     | 29 Dec 2026   | Improved efficiency                                                                   |
++-----------+---------------+---------------------------------------------------------------------------------------+
 """
 __author__ = 'Jack Consoli'
 __copyright__ = 'Copyright 2024, 2025, 2026 Jack Consoli'
-__date__ = '29 Oct 2026'
+__date__ = '29 Dec 2026'
 __license__ = 'Apache License, Version 2.0'
 __email__ = 'jack_consoli@yahoo.com'
 __maintainer__ = 'Jack Consoli'
 __status__ = 'Released'
-__version__ = '4.1.2'
+__version__ = '4.1.3'
 
 import collections
 import openpyxl.utils.cell as xl
@@ -593,11 +595,8 @@ def zone_clean_page(fab_obj, tc, wb, sheet_name, sheet_i, sheet_title):
             del_zone_l.append(zone)
             for mem in [m for m in zone_obj.r_members() + zone_obj.r_pmembers() if \
                         not gen_util.is_di(m) and not gen_util.is_wwn(m)]:
-                zone_l = alias_d.get(mem)
-                if zone_l is None:
-                    zone_l = list()
-                    alias_d[mem] = zone_l
-                zone_l.append(zone)
+                alias_d[mem] = alias_d.get(mem, list())
+                alias_d[mem].append(zone)
             buf = 'Members: ' + ', '.join(zone_obj.r_members())
             if len(zone_obj.r_pmembers()) > 0:
                 buf += ' Principal members: ' + ', '.join(zone_obj.r_pmembers())
